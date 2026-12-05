@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hostel Management System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/css/style.css?v=title7" rel="stylesheet">
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<header class="hero text-white">
+  <div class="container">
+    <span class="hero-badge"><i class="bi bi-stars"></i> Smart Hostel Suite</span>
+    <h1>Hostel <span class="grad">Management</span> System</h1>
+    <p class="mb-0">Admissions, rooms and fees &mdash; all in one place</p>
+  </div>
+  
+</header>
+
+<main class="container app-main">
+
+  <!-- DASHBOARD -->
+  <section id="home">
+    <div class="sec-title"><i class="bi bi-speedometer2"></i> Overview</div>
+    <div class="row g-3 mb-4 stats">
+      <div class="col-6 col-lg-3"><div class="stat s1"><i class="bi bi-people-fill"></i><div><span id="st_students">0</span><small>Students</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="stat s2"><i class="bi bi-door-open-fill"></i><div><span id="st_rooms">0</span><small>Rooms occupied</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="stat s3"><i class="bi bi-hospital"></i><div><span id="st_beds">0</span><small>Beds available</small></div></div></div>
+      <div class="col-6 col-lg-3"><div class="stat s4"><i class="bi bi-wallet2"></i><div><span id="st_pending">₹0</span><small>Fees pending</small></div></div></div>
+    </div>
+    <div class="sec-title"><i class="bi bi-grid-3x3-gap-fill"></i> Management modules</div>
+    <div class="row g-4">
+      <div class="col-12 col-md-4"><div class="module m1" onclick="openAdd()">
+        <div class="module-top g1"><i class="bi bi-person-plus"></i></div>
+        <div class="module-body"><b>Add Student</b><p>Register a new student with room and fee details.</p>
+          <span class="open">Open <i class="bi bi-arrow-right"></i></span></div></div></div>
+      <div class="col-12 col-md-4"><div class="module m2" onclick="show('viewSec');loadAll()">
+        <div class="module-top g2"><i class="bi bi-people"></i></div>
+        <div class="module-body"><b>View Students</b><p>See every resident. Edit or delete records.</p>
+          <span class="open">Open <i class="bi bi-arrow-right"></i></span></div></div></div>
+      <div class="col-12 col-md-4"><div class="module m3" onclick="show('reportSec')">
+        <div class="module-top g3"><i class="bi bi-bar-chart-line"></i></div>
+        <div class="module-body"><b>Reports</b><p>Pending fees, room occupants and admissions.</p>
+          <span class="open">Open <i class="bi bi-arrow-right"></i></span></div></div></div>
+    </div>
+  </section>
+
+  <!-- ADD STUDENT -->
+  <section id="addSec" class="d-none">
+    <button class="btn btn-back btn-sm mb-3 rounded-pill px-3" onclick="show('home')"><i class="bi bi-arrow-left"></i> Back</button>
+    <div class="panel">
+      <h4 class="mb-3"><i class="bi bi-person-plus-fill"></i> Add Student</h4>
+      <div id="a_alert"></div>
+      <form id="addForm" class="row g-3 needs-validation" novalidate>
+        <div class="col-md-6"><label class="form-label">Student ID (auto-generated from database)</label>
+          <input id="a_id" class="form-control" value="Loading..." readonly></div>
+        <div class="col-md-6"><label class="form-label">Student Name</label>
+          <input id="a_name" class="form-control name-only" maxlength="100" placeholder="Full name" pattern="[A-Za-z]+( [A-Za-z]+)*" autocomplete="off" required>
+          <div class="invalid-feedback">Name is required and must contain letters only.</div></div>
+        <div class="col-md-6"><label class="form-label">Room Number</label>
+          <select id="a_room" class="form-select" required><option value="" disabled selected>Loading rooms...</option></select>
+          <div class="invalid-feedback">Please select a room.</div></div>
+        <div class="col-md-6"><label class="form-label">Admission Date</label>
+          <input id="a_date" type="date" class="form-control" required>
+          <div class="invalid-feedback">Select today or a later date (past dates are not allowed).</div></div>
+        <div class="col-md-4"><label class="form-label">Total Fees (fixed)</label>
+          <input id="a_total" class="form-control" readonly></div>
+        <div class="col-md-4"><label class="form-label">Fees Paid</label>
+          <input id="a_paid" type="number" class="form-control" min="0" step="0.01" placeholder="0.00" required oninput="calc('a')">
+          <div class="invalid-feedback">Enter an amount between 0 and the total fees.</div></div>
+        <div class="col-md-4"><label class="form-label">Pending Fees (auto)</label>
+          <input id="a_pend" class="form-control" readonly></div>
+        <div class="col-12"><button class="btn btn-primary px-4" type="submit">Save Student</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- VIEW STUDENTS -->
+  <section id="viewSec" class="d-none">
+    <button class="btn btn-back btn-sm mb-3 rounded-pill px-3" onclick="show('home')"><i class="bi bi-arrow-left"></i> Back</button>
+    <div class="panel"><h4 class="mb-3"><i class="bi bi-people-fill"></i> All Students</h4><div id="v_table"></div></div>
+  </section>
+
+  <!-- REPORTS -->
+  <section id="reportSec" class="d-none">
+    <button class="btn btn-back btn-sm mb-3 rounded-pill px-3" onclick="show('home')"><i class="bi bi-arrow-left"></i> Back</button>
+
+    <div class="panel">
+      <h5 class="mb-3"><span class="num">1</span> Students with pending fees</h5>
+      <form id="r1_form" class="row g-2 align-items-end">
+        <div class="col-md-8"><label class="form-label">Pending fees greater than (&gt;)</label>
+          <input id="r1_amt" type="number" min="0" step="0.01" class="form-control" placeholder="e.g. 1000" max="50000" required></div>
+        <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">Show</button></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h5 class="mb-3"><span class="num">2</span> Students in a particular room</h5>
+      <form id="r2_form" class="row g-2 align-items-end">
+        <div class="col-md-8"><label class="form-label">Select room</label>
+          <select id="r2_room" class="form-select" required><option value="">Loading rooms...</option></select></div>
+        <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">Show</button></div>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h5 class="mb-3"><span class="num">3</span> Students admitted in a period</h5>
+      <form id="r3_form" class="row g-2 align-items-end">
+        <div class="col-md-4"><label class="form-label">Start date</label><input id="r3_s" type="date" class="form-control" required></div>
+        <div class="col-md-4"><label class="form-label">End date</label><input id="r3_e" type="date" class="form-control" required></div>
+        <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">Show</button></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- SAVED MODAL -->
+<div class="modal fade" id="savedModal" tabindex="-1" data-bs-backdrop="static"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-body p-4">
+    <h5>✅ Record saved</h5>
+    <div class="text-muted small">Auto-generated Student ID</div>
+    <div class="bigid" id="saved_id"></div>
+    <div>Room now: <b id="saved_room"></b></div>
+    <div>Pending fees: <b id="saved_pend"></b></div>
+    <p class="mt-3 mb-0">Do you want to add one more student?</p>
+  </div>
+  <div class="modal-footer border-0">
+    <button class="btn btn-back" data-bs-dismiss="modal" onclick="show('home')">No</button>
+    <button class="btn btn-primary" data-bs-dismiss="modal">Yes</button>
+  </div>
+</div></div></div>
+
+<!-- EDIT MODAL -->
+<div class="modal fade" id="editModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <form id="editForm" novalidate>
+    <div class="modal-header border-0"><h5 class="modal-title">Edit Student</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+    <div class="modal-body row g-3">
+      <div id="e_alert" class="col-12"></div>
+      <div class="col-12"><label class="form-label">Student ID (cannot be changed)</label><input id="e_id" class="form-control" readonly></div>
+      <div class="col-12"><label class="form-label">Student Name</label><input id="e_name" class="form-control name-only" maxlength="100" pattern="[A-Za-z]+( [A-Za-z]+)*" autocomplete="off" required>
+        <div class="invalid-feedback">Name is required and must contain letters only.</div></div>
+      <div class="col-6"><label class="form-label">Room Number</label><select id="e_room" class="form-select" required></select>
+        <div class="invalid-feedback">Please select a room.</div></div>
+      <div class="col-6"><label class="form-label">Admission Date</label><input id="e_date" type="date" class="form-control" required></div>
+      <div class="col-4"><label class="form-label">Total Fees</label><input id="e_total" class="form-control" readonly></div>
+      <div class="col-4"><label class="form-label">Fees Paid</label><input id="e_paid" type="number" class="form-control" min="0" step="0.01" required oninput="calc('e')"></div>
+      <div class="col-4"><label class="form-label">Pending</label><input id="e_pend" class="form-control" readonly></div>
+    </div>
+    <div class="modal-footer border-0"><button type="button" class="btn btn-back" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" type="submit">Update</button></div>
+  </form>
+</div></div></div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal fade" id="deleteModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+  <div class="modal-body p-4"><h5>Delete record?</h5><p class="mb-0">Do you really want to delete this record (ID <b id="del_id"></b>)?</p></div>
+  <div class="modal-footer border-0"><button class="btn btn-back" data-bs-dismiss="modal">Cancel</button><button class="btn btn-danger" onclick="doDelete()">Yes, delete</button></div>
+</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/app.js?v=name7"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+/* =====================================================================
+   Hostel Management System - one consistent stylesheet
+   - Every size is in rem, and the root size follows the screen height,
+     so everything scales together (nothing is "small" next to "big").
+   - No inner scroll boxes: the page itself scrolls only when needed.
+   ===================================================================== */
+:root{
+  --burg:#7b1e3a;--burg-d:#5a1229;--burg-l:#a8344f;--olive:#6b7a2a;--olive-l:#8a9a3b;
+  --ink:#2b1d22;--muted:#7d6b70;--line:#eadfd3;--card:#fff;--shadow:0 .8rem 2.2rem rgba(90,18,41,.10);
+}
+html{font-size:16px}
+*{font-family:'Poppins','Segoe UI',system-ui,sans-serif}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);overflow-x:hidden;font-size:1rem;
+  background:radial-gradient(circle at 12% 8%,rgba(123,30,58,.07),transparent 40%),
+             radial-gradient(circle at 90% 30%,rgba(107,122,42,.09),transparent 40%),
+             linear-gradient(180deg,#fdf9f2 0%,#f1e9db 100%) fixed}
+.orb,.hero-wave{display:none}
+.text-muted{color:var(--muted)!important}
+
+/* ---------- header ---------- */
+.hero{flex:none;position:relative;overflow:hidden;text-align:center;color:#fff;padding:1.1rem 0 1.5rem;
+  border-radius:0 0 50% 50% / 0 0 1.6rem 1.6rem;box-shadow:0 .6rem 1.8rem rgba(90,18,41,.25);
+  background:radial-gradient(rgba(255,255,255,.10) 1.2px,transparent 1.4px) 0 0/22px 22px,
+             linear-gradient(120deg,#4a0f22 0%,#7b1e3a 55%,#6b7a2a 135%)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:22rem;height:22rem;right:-5rem;top:-9rem;background:radial-gradient(circle,rgba(227,238,154,.30),transparent 70%)}
+.hero::after{width:18rem;height:18rem;left:-6rem;bottom:-10rem;background:radial-gradient(circle,rgba(255,255,255,.20),transparent 70%)}
+.hero .container{position:relative;z-index:1}
+.hero h1{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.4px;margin:.5rem 0 .15rem;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+.hero p{margin:0;color:#f3e6dc;font-size:1rem}
+.hero-sm p{display:none}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);
+  padding:.2rem .9rem;border-radius:99px;font-size:.8rem;font-weight:600;color:#fff}
+.grad{background:linear-gradient(90deg,#e3ee9a,#fff3d1);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- page area ---------- */
+.app-main{flex:1 0 auto;width:100%;max-width:min(64rem,94vw);margin:1.2rem auto 0;padding:0 0 1.6rem}
+.sec-title{display:flex;align-items:center;gap:.5rem;margin:0 .2rem .6rem;font-size:.85rem;color:var(--olive);font-weight:700;text-transform:uppercase;letter-spacing:2px}
+.sec-title::after{content:"";flex:1;height:1px;margin-left:.5rem;background:linear-gradient(90deg,var(--line),transparent)}
+.btn-back{display:inline-flex;align-items:center;gap:.4rem;margin-bottom:.8rem;padding:.4rem 1.1rem;font-size:.95rem;
+  color:var(--olive);border:1.5px solid var(--olive);background:#fff;border-radius:99px;font-weight:600}
+.btn-back:hover{background:var(--olive);color:#fff}
+
+/* ---------- dashboard: stats ---------- */
+.stat{display:flex;align-items:center;gap:.9rem;height:100%;padding:.8rem 1.1rem;background:rgba(255,255,255,.88);
+  border:1px solid var(--line);border-radius:1.2rem;box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.stat:hover{transform:translateY(-3px)}
+.stat>i{flex:none;width:3.2rem;height:3.2rem;border-radius:.9rem;display:grid;place-items:center;font-size:1.5rem;color:#fff}
+.stat span{display:block;font-size:1.7rem;font-weight:800;line-height:1.1;color:var(--burg-d)}
+.stat small{color:var(--muted);font-weight:500;font-size:.85rem}
+.s1>i{background:linear-gradient(135deg,var(--burg),var(--burg-l))}
+.s2>i{background:linear-gradient(135deg,var(--olive),var(--olive-l))}
+.s3>i{background:linear-gradient(135deg,#2f7d8c,#4fa3b3)}
+.s4>i{background:linear-gradient(135deg,#c2762a,#e0a04a)}
+
+/* ---------- dashboard: module cards ---------- */
+.module{position:relative;height:100%;border-radius:1.5rem;cursor:pointer;overflow:hidden;background:var(--card);
+  border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.module:hover{transform:translateY(-6px);box-shadow:0 1.2rem 2.6rem rgba(123,30,58,.18)}
+.module-top{position:relative;height:6.5rem;display:grid;place-items:center;color:#fff;font-size:3.2rem;overflow:hidden}
+.module-top i{position:relative;z-index:1;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));transition:transform .35s}
+.module-top::before,.module-top::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16)}
+.module-top::before{width:10rem;height:10rem;right:-3rem;top:-4rem}
+.module-top::after{width:7rem;height:7rem;left:-2.5rem;bottom:-3.5rem}
+.module:hover .module-top i{transform:scale(1.15) rotate(-6deg)}
+.module-body{padding:1rem 1.4rem 1.3rem}
+.module-body b{font-size:1.25rem;font-weight:700;color:var(--burg-d)}
+.module-body p{margin:.3rem 0 .8rem;color:var(--muted);font-size:.95rem}
+.module .open{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.9rem;color:var(--burg);
+  background:#f6e3e8;border-radius:99px;padding:.35rem 1rem;transition:.3s}
+.module:hover .open{background:var(--burg);color:#fff;gap:.9rem}
+.g1{background:linear-gradient(135deg,var(--burg),var(--burg-l))}
+.g2{background:linear-gradient(135deg,var(--olive),var(--olive-l))}
+.g3{background:linear-gradient(135deg,var(--burg-l),var(--olive-l))}
+
+/* ---------- panels ---------- */
+.panel{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:1.4rem;
+  padding:1.3rem 1.7rem;margin-bottom:1rem;box-shadow:var(--shadow)}
+.panel::before{content:"";position:absolute;left:0;top:0;right:0;height:.3rem;background:linear-gradient(90deg,var(--burg),var(--olive))}
+.panel h4,.panel h5{font-weight:700;color:var(--burg-d)}
+.panel h4{font-size:1.5rem;margin-bottom:.8rem!important}
+.panel h4 i{color:var(--burg);margin-right:.4rem}
+.panel h5{font-size:1.2rem;margin-bottom:.6rem!important}
+.panel h5 .num{display:inline-grid;place-items:center;width:1.9rem;height:1.9rem;margin-right:.5rem;border-radius:50%;font-size:.9rem;
+  color:#fff;background:linear-gradient(135deg,var(--burg),var(--olive))}
+
+/* ---------- forms ---------- */
+.form-label{margin-bottom:.25rem;font-size:.75rem;font-weight:600;color:var(--olive);text-transform:uppercase;letter-spacing:1px}
+.form-control,.form-select{font-size:1rem;padding:.6rem 1rem;color:var(--ink);background-color:#fff;border:1.5px solid #e2d6c9;border-radius:.8rem;transition:border-color .2s,box-shadow .2s}
+.form-select{padding-right:2.2rem;font-weight:500}
+.form-control::placeholder{color:#b3a59a}
+.form-control:hover,.form-select:hover{border-color:#cdb8a6}
+.form-control:focus,.form-select:focus{background:#fff;border-color:var(--burg);color:var(--ink);box-shadow:0 0 0 .25rem rgba(123,30,58,.14)}
+.form-control[readonly]{background:#f6f1e7;color:var(--olive);font-weight:600;border-style:dashed}
+.form-select option:disabled{color:#b3a59a}
+.form-control.is-invalid,.was-validated .form-control:invalid,.was-validated .form-select:invalid{border-color:#c0392b}
+#addForm{--bs-gutter-y:.8rem}
+
+/* ---------- buttons ---------- */
+.btn{border-radius:.8rem;font-weight:600;font-size:1rem}
+.btn-primary{padding:.6rem 1.3rem;color:#fff;border:0;background:linear-gradient(135deg,var(--burg),var(--burg-l));box-shadow:0 .5rem 1.2rem rgba(123,30,58,.3);transition:.25s}
+.btn-primary:hover,.btn-primary:focus{color:#fff;background:linear-gradient(135deg,var(--burg-d),var(--burg));transform:translateY(-2px)}
+.btn-primary:active{transform:scale(.97)}
+.btn-outline-primary{--bs-btn-color:var(--burg);--bs-btn-border-color:var(--burg);--bs-btn-hover-bg:var(--burg);--bs-btn-hover-border-color:var(--burg);--bs-btn-hover-color:#fff;--bs-btn-active-bg:var(--burg-d)}
+.btn-outline-danger{--bs-btn-color:#b3261e;--bs-btn-border-color:#b3261e}
+.btn-danger{background:#a3232f;border:0}
+.btn-sm.btn-outline-primary,.btn-sm.btn-outline-danger{width:2.4rem;height:2.4rem;padding:0;border-radius:.7rem;font-size:1rem}
+
+/* ---------- tables (no inner scroll box) ---------- */
+.table-responsive{overflow:visible}
+@media (max-width:768px){.table-responsive{overflow-x:auto}}
+.table{--bs-table-bg:transparent;--bs-table-color:var(--ink);--bs-table-hover-bg:#faf3ec;--bs-table-hover-color:var(--ink);margin:0;font-size:1rem}
+.table thead th{background:#f4ece0;color:var(--burg-d);font-size:.78rem;text-transform:uppercase;letter-spacing:1.2px;border:0;padding:.8rem .75rem;white-space:nowrap}
+.table thead th:first-child{border-radius:.8rem 0 0 .8rem}.table thead th:last-child{border-radius:0 .8rem .8rem 0}
+.table td{padding:.7rem .75rem;border-color:#f0e6da;vertical-align:middle}
+.id-badge{display:inline-block;background:#f6e3e8;color:var(--burg);font-weight:700;font-size:.95rem;padding:.25rem .8rem;border-radius:99px;border:1px solid #e2b9c3}
+.avatar{flex:none;width:2.3rem;height:2.3rem;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.95rem;color:#fff;
+  background:linear-gradient(135deg,var(--burg),var(--olive));box-shadow:0 4px 10px rgba(123,30,58,.25)}
+.room-chip{display:inline-block;background:#eef1dc;color:#55631d;border:1px solid #cfd8a2;padding:.2rem .7rem;border-radius:.6rem;font-weight:600;font-size:.95rem;white-space:nowrap}
+.badge{padding:.45em .9em;font-weight:600;font-size:.88rem}
+.badge.text-bg-danger{background:#f9e1e6!important;color:#9c1f3d!important;border:1px solid #e8b4c0}
+.badge.text-bg-success{background:#e7edc9!important;color:#4d5c15!important;border:1px solid #c6d38d}
+.count{margin:.9rem 0 .5rem;font-size:1rem;color:var(--muted);font-weight:600}
+.chip{display:inline-block;margin:0 .5rem .3rem 0;padding:.35rem 1.1rem;border-radius:99px;font-size:1rem;font-weight:600;color:var(--burg);background:#f6e3e8;border:1px solid #e2b9c3}
+
+/* ---------- modals & alerts ---------- */
+.modal-content{background:#fff;border:1px solid var(--line);border-radius:1.4rem;box-shadow:0 2rem 4.5rem rgba(90,18,41,.35)}
+.modal-title,.modal-body h5{color:var(--burg-d);font-weight:700}
+.modal-backdrop.show{opacity:.5;background:#3a0c1b}
+.bigid{font-size:2.6rem;font-weight:800;text-align:center;margin:.8rem 0;padding:.5rem 0;border-radius:1.1rem;color:var(--burg);
+  background:linear-gradient(135deg,#f6e3e8,#eef1dc);border:1px solid var(--line)}
+.alert-danger{background:#f9e1e6;border-color:#e8b4c0;color:#8a1c37}
+.alert-success{background:#eef1dc;border-color:#cfd8a2;color:#4d5c15}
+
+/* ---------- simple fade-in (opacity only: no movement, so no stray scrollbars) ---------- */
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.panel,.stat,.module,.table tbody tr{animation:fade .35s ease both}
+
+/* ---------- short screens: tighten spacing so the main pages still fit ---------- */
+@media (max-height:720px){
+  .hero{padding:.7rem 0 1.1rem}
+  .hero h1{margin:.3rem 0 0}
+  .hero p,.hero-badge{display:none}
+  .app-main{margin-top:.8rem}
+  .panel{padding:1rem 1.4rem}
+  #addForm{--bs-gutter-y:.55rem}
+}
+@media (max-width:576px){.panel{padding:1.1rem}.stat span{font-size:1.35rem}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Reports page: three stacked panels, compact so they fit one screen */
+#reportSec .panel{padding:.75rem 1.5rem .85rem;margin-bottom:.65rem}
+#reportSec .panel h5{margin-bottom:.35rem!important}
+#reportSec .form-control,#reportSec .form-select{padding:.45rem 1rem}
+#reportSec .btn-primary{padding:.45rem 1rem}
+#reportSec .btn-back{margin-bottom:.5rem}
+
+/* Names and dates stay on ONE line (e.g. "Arun Kumar", "2026-11-05") and the tables use the wider page */
+.nowrap,.table td.nowrap{white-space:nowrap}
+.table td .d-flex{flex-wrap:nowrap}
+
+/* report pages: system title + report name under it */
+.hero .hero-sub{font-size:1.15rem;font-weight:600;color:#f3e6dc;margin:.1rem 0 0}
