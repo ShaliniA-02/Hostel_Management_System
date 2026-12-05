@@ -48,7 +48,7 @@ The system manages the following information:
 ## Validation Rules
 
 - Student name is required and must contain only letters.
-- Room number is required and must follow the valid format.
+- Room number must be selected from the available rooms using the dropdown selection box.
 - Admission date cannot be in the past.
 - Fees paid cannot be negative.
 - Fees paid cannot exceed the total hostel fees.
