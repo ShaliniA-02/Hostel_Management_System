@@ -111,9 +111,11 @@ Deployed Website: https://your-hostel-management-url
 # Update
 <img width="1782" height="954" alt="sb13" src="https://github.com/user-attachments/assets/d970e433-a1be-45ff-b4fe-275994052a23" />
 <img width="1778" height="958" alt="sb14" src="https://github.com/user-attachments/assets/08ea631b-27e3-40bd-8d2c-84ff05bff899" />
+
 # Delete
 <img width="1774" height="947" alt="sb15" src="https://github.com/user-attachments/assets/4eeba9a7-7906-4d42-9d6f-6e8c021ac202" />
 <img width="1781" height="946" alt="sb16" src="https://github.com/user-attachments/assets/1efb0ca5-c04f-4866-aa0d-60121a72de3f" />
+
 # Report
 <img width="1778" height="938" alt="sb6" src="https://github.com/user-attachments/assets/c651e46a-d7db-4684-9eb8-2c718d71831b" />
 <img width="1880" height="1016" alt="sb7" src="https://github.com/user-attachments/assets/7a8475de-d114-4ab0-8c62-1dfdafed6f77" />
@@ -122,4 +124,3 @@ Deployed Website: https://your-hostel-management-url
 <img width="1822" height="928" alt="sb10" src="https://github.com/user-attachments/assets/a48dddec-81d9-423a-a8ae-96f5835949b0" />
 <img width="1920" height="1031" alt="sb11" src="https://github.com/user-attachments/assets/fca85eb9-2544-47bb-8fbc-367514b85ba6" />
 <img width="1920" height="1014" alt="sb12" src="https://github.com/user-attachments/assets/88c904be-b179-452a-a14f-9ff0c79ed631" />
-
