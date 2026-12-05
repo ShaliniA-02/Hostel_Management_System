@@ -93,16 +93,4 @@ The system manages the following information:
 
 **Note:** The API also supports `/api/v1/hostelstudents` as an alternate base path.
 
-## Project Structure
 
-- `controller` – Handles HTTP requests.
-- `service` – Contains business logic.
-- `repository` – Handles database operations.
-- `entity` – Defines student database entities.
-- `dto` – Transfers student and room information.
-- `exception` – Handles application errors.
-- `static` – Contains HTML, CSS and JavaScript files.
-
-## Developed Using
-
-Spring Boot, Java, MySQL and Web Technologies.
