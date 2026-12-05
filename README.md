@@ -91,6 +91,6 @@ The system manages the following information:
 | GET | `/api/v1/hostel-students/reports/room?roomNo=101` | Filter by room |
 | GET | `/api/v1/hostel-students/reports/admissions?start=2026-01-01&end=2026-12-31` | Filter admissions by date |
 
-**Note:** The API also supports `/api/v1/hostelstudents` as an alternate base path.
+## Live Demo
 
-
+Deployed Website: https://your-hostel-management-url
