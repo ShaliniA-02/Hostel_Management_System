@@ -95,14 +95,13 @@ The system manages the following information:
 
 Deployed Website: https://your-hostel-management-url
 
-## Screenshots
+# Screenshots
 
- # Home Page
+ ## Home Page
 <img width="1920" height="1010" alt="sb1" src="https://github.com/user-attachments/assets/29ca58b2-9289-4bab-9e83-2396f92058e7" />
  # Adding Students
 <img width="1771" height="935" alt="sb2" src="https://github.com/user-attachments/assets/17c1de89-45ce-473d-984c-253bfed01e23" />
 <img width="1790" height="977" alt="sb3" src="https://github.com/user-attachments/assets/b96a9a2a-bc0f-406d-9e90-9c996a7d9ede" />
-<img width="1920" height="979" alt="sb4" src="https://github.com/user-attachments/assets/82133758-b640-4f42-a652-58a734f5ba5c" />
 # View Students
 <img width="1783" height="1016" alt="sb5" src="https://github.com/user-attachments/assets/8349c100-1e07-4986-b3a8-d60c8e785aad" />
 <img width="1778" height="938" alt="sb6" src="https://github.com/user-attachments/assets/c651e46a-d7db-4684-9eb8-2c718d71831b" />
